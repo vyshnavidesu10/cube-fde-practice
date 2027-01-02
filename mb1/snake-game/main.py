@@ -52,7 +52,7 @@ def draw(screen, font, game):
 
     score_text = font.render(f"Score: {game.score}", True, TEXT)
     screen.blit(score_text, (10, 10))
-    high_text = font.render(f"High score: {game.high_score}", True, TEXT)
+    high_text = font.render(f"Best: {game.high_score}", True, TEXT)
     screen.blit(high_text, (WIDTH - high_text.get_width() - 10, 10))
 
     board_rect = pygame.Rect(0, HEADER, BOARD, BOARD)
