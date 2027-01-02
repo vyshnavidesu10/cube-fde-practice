@@ -180,3 +180,20 @@ def test_unknown_command_shows_usage(tmp_path, capsys):
     code = main.run_command(tmp_path / "expenses.json", ["delete", "1"])
     assert code == 1
     assert "Usage:" in capsys.readouterr().out
+
+
+def test_end_of_input_mid_expense_closes_politely_and_saves_nothing(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "expenses.json"
+    save_data(path, sample_data())
+    answers = iter(["1", "2026-12-20"])
+
+    def fake_input(prompt=""):
+        try:
+            return next(answers)
+        except StopIteration:
+            raise EOFError
+
+    monkeypatch.setattr("builtins.input", fake_input)
+    main.main(path)
+    assert "Closed" in capsys.readouterr().out
+    assert len(load_data(path)["expenses"]) == 5
