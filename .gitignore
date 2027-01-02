@@ -4,3 +4,4 @@ __pycache__/
 CLAUDE.local.md
 .env
 mb1/expense-tracker/expenses.json
+mb1/snake-game/highscore.txt
