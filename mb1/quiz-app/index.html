@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timed Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+
+    <!-- Start screen -->
+    <section id="start-screen" class="screen">
+      <h1>Timed Quiz</h1>
+      <p>10 questions, 20 seconds each</p>
+      <p id="start-best">Best: none yet</p>
+      <button id="start-button" class="primary" type="button">Start</button>
+    </section>
+
+    <!-- Question screen -->
+    <section id="question-screen" class="screen" hidden>
+      <div class="question-top">
+        <p id="progress"></p>
+        <p id="timer" class="timer"></p>
+      </div>
+      <h2 id="question-text"></h2>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <button id="next-button" class="primary" type="button" disabled>Next</button>
+    </section>
+
+    <!-- Result screen -->
+    <section id="result-screen" class="screen" hidden>
+      <h2 id="score-text"></h2>
+      <p id="result-best"></p>
+      <p id="new-best" class="feedback" role="status"></p>
+      <ol id="review" class="review"></ol>
+      <button id="again-button" class="primary" type="button">Play again</button>
+    </section>
+
+  </main>
+
+  <!-- Loaded in this order: the questions, the rules, the saved score, then the page logic -->
+  <script src="questions.js"></script>
+  <script src="quiz.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
