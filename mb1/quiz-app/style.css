@@ -1,0 +1,166 @@
+/* How the quiz looks. Built for phones first (R11), then it grows for bigger screens. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+  color: #1d1d1f;
+  background: #f4f5f7;
+}
+
+.card {
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  overflow-wrap: anywhere; /* long text wraps instead of pushing the page sideways (E11) */
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.question-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.timer {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons are full width and large enough to tap on a phone. */
+button {
+  font: inherit;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #9aa3ad;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1d1d1f;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+button:focus-visible {
+  outline: 3px solid #2f6fdb;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+button.primary {
+  background: #2f6fdb;
+  border-color: #2f6fdb;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+}
+
+button.primary:disabled {
+  opacity: 0.45;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* After an answer the options are locked, so they keep these colours. */
+button.option:disabled.correct {
+  background: #d4edda;
+  border-color: #1e7e34;
+  opacity: 1;
+}
+
+button.option:disabled.wrong {
+  background: #f8d7da;
+  border-color: #b02a37;
+  opacity: 1;
+}
+
+.feedback {
+  min-height: 1.4em;
+  font-weight: 600;
+}
+
+.feedback.right,
+.right {
+  color: #1e7e34;
+}
+
+.feedback.wrong,
+.wrong {
+  color: #b02a37;
+}
+
+/* The review lists every question in the order it was asked. */
+.review {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review li {
+  overflow-wrap: anywhere;
+}
+
+.review-question {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Bigger screens: a little more room. */
+@media (min-width: 600px) {
+  body {
+    padding: 32px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+}
