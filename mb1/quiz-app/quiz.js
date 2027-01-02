@@ -70,3 +70,8 @@ function getScore(quiz) {
 function secondsLeft(deadline, now) {
   return Math.max(0, Math.ceil((deadline - now) / 1000));
 }
+
+// Lets the tests load these functions. Browsers have no `module`, so this does nothing there.
+if (typeof module !== "undefined") {
+  module.exports = { SECONDS_PER_QUESTION, shuffle, makeQuiz, isFinished, isComplete, recordAnswer, goToNext, getScore, secondsLeft };
+}
