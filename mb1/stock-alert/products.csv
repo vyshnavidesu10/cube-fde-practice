@@ -1,0 +1,11 @@
+sku,name,on_hand,daily_units,lead_time_days
+MUG-01,Blue mug,100,5,14
+MUG-02,Green mug,105,5,14
+TEE-01,Cotton T-shirt,300,6,20
+BAG-01,"Tote bag, large",12,4,10
+LMP-01,Desk lamp,0,1.5,21
+PEN-01,Gel pen set,900,12.5,7
+CAP-01,Winter cap,40,0,14
+BTL-01,Water bottle,-5,3,10
+NTB-01,Notebook,80,,7
+SCK-01,Wool socks,abc,2,7
