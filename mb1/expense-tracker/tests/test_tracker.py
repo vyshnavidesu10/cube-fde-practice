@@ -144,3 +144,11 @@ def test_long_note_is_shortened_in_the_table_but_kept_in_full_in_the_data():
     assert "..." in table
     assert long_note not in table
     assert find_expense(data, 6)["note"] == long_note
+
+
+def test_table_columns_line_up_in_every_row():
+    lines = format_table(sort_expenses(sample_data())).splitlines()
+    note_column = lines[0].index("Note")
+    for row in lines[2:]:
+        assert row[note_column - 1] == " "
+        assert row[note_column] != " "

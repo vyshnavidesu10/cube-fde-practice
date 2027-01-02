@@ -197,3 +197,22 @@ def test_end_of_input_mid_expense_closes_politely_and_saves_nothing(tmp_path, mo
     main.main(path)
     assert "Closed" in capsys.readouterr().out
     assert len(load_data(path)["expenses"]) == 5
+
+
+def test_invalid_menu_choice_shows_an_error_and_the_menu_returns(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "expenses.json"
+    type_answers(monkeypatch, ["9", "abc", "6"])
+    main.main(path)
+    out = capsys.readouterr().out
+    assert out.count("choose a number from 1 to 6") == 2
+    assert out.count("Expense Tracker") == 3
+    assert "Goodbye." in out
+
+
+def test_expenses_are_still_there_after_restarting_the_program(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "expenses.json"
+    type_answers(monkeypatch, ["1", "2026-12-29", "250", "Food", "lunch", "6"])
+    main.main(path)
+    type_answers(monkeypatch, ["2", "6"])
+    main.main(path)
+    assert "2026-12-29  Food" in capsys.readouterr().out
