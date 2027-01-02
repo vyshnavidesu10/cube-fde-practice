@@ -128,3 +128,55 @@ def test_ctrl_c_closes_politely_and_does_not_save_the_unfinished_expense(
     main.main(path)
     assert "Closed" in capsys.readouterr().out
     assert len(load_data(path)["expenses"]) == 5
+
+
+def test_add_command_saves_the_expense(tmp_path, capsys):
+    path = tmp_path / "expenses.json"
+    code = main.run_command(path, ["add", "2026-12-29", "250", "food", "lunch"])
+    assert code == 0
+    assert "Saved expense 1." in capsys.readouterr().out
+    expense = load_data(path)["expenses"][0]
+    assert (expense["date"], expense["amount"], expense["category"], expense["note"]) == (
+        "2026-12-29", "250.00", "Food", "lunch",
+    )
+
+
+def test_add_command_with_a_negative_amount_saves_nothing(tmp_path, capsys):
+    path = tmp_path / "expenses.json"
+    code = main.run_command(path, ["add", "2026-12-29", "-10", "food", "test"])
+    assert code == 1
+    assert "must be a number above 0" in capsys.readouterr().out
+    assert not path.exists()
+
+
+def test_add_command_with_a_fake_date_saves_nothing(tmp_path, capsys):
+    path = tmp_path / "expenses.json"
+    code = main.run_command(path, ["add", "2026-02-30", "10", "Food", "x"])
+    assert code == 1
+    assert "YYYY-MM-DD" in capsys.readouterr().out
+    assert not path.exists()
+
+
+def test_add_command_shows_the_budget_warning(tmp_path, capsys):
+    path = tmp_path / "expenses.json"
+    save_data(path, {"next_id": 2, "budget": "100.00", "expenses": [
+        {"id": 1, "date": "2026-12-01", "amount": "90.00", "category": "Food", "note": ""},
+    ]})
+    code = main.run_command(path, ["add", "2026-12-02", "25", "Food"])
+    assert code == 0
+    assert "15.00 over your budget of 100.00 for 2026-12" in capsys.readouterr().out
+
+
+def test_summary_command_prints_the_month(tmp_path, capsys):
+    path = tmp_path / "expenses.json"
+    save_data(path, sample_data())
+    code = main.run_command(path, ["summary", "2026-12"])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "Bills" in out and "Total" in out and "2150.50" in out
+
+
+def test_unknown_command_shows_usage(tmp_path, capsys):
+    code = main.run_command(tmp_path / "expenses.json", ["delete", "1"])
+    assert code == 1
+    assert "Usage:" in capsys.readouterr().out

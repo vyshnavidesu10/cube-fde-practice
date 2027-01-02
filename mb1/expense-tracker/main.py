@@ -2,6 +2,7 @@
 
 import copy
 import os
+import sys
 from datetime import date
 
 from storage import load_data, save_data
@@ -156,5 +157,65 @@ def main(path=EXPENSES_PATH):
         print("\nClosed. Anything unfinished was not saved.")
 
 
+USAGE = """Usage:
+  python main.py                                  open the menu
+  python main.py add DATE AMOUNT CATEGORY [NOTE]  add an expense, e.g. add 2026-12-29 250 Food lunch
+  python main.py summary [MONTH]                  summary for a month, e.g. summary 2026-12"""
+
+
+def run_command(path, args):
+    """Run one command-line command and return the exit code. No questions are asked."""
+    if not args:
+        print(USAGE)
+        return 1
+    command, rest = args[0], args[1:]
+
+    try:
+        data = load_data(path)
+    except ValueError as error:
+        print(error)
+        return 1
+
+    if command == "add":
+        if len(rest) < 3:
+            print(USAGE)
+            return 1
+        try:
+            expense_date = parse_date(rest[0])
+            amount = parse_amount(rest[1])
+            category = parse_category(rest[2])
+        except ValueError as error:
+            print(error)
+            return 1
+        note = " ".join(rest[3:]).strip()
+        new = copy.deepcopy(data)
+        expense_id = add_expense(new, expense_date, amount, category, note)
+        result = save_change(path, data, new)
+        if result is not new:
+            return 1
+        print(f"Saved expense {expense_id}.")
+        warning = budget_warning(result, expense_date[:7])
+        if warning:
+            print(warning)
+        return 0
+
+    if command == "summary":
+        try:
+            month = parse_month(rest[0]) if rest else date.today().strftime("%Y-%m")
+        except ValueError as error:
+            print(error)
+            return 1
+        print(format_summary(data, month))
+        warning = budget_warning(data, month)
+        if warning:
+            print(warning)
+        return 0
+
+    print(USAGE)
+    return 1
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        sys.exit(run_command(EXPENSES_PATH, sys.argv[1:]))
     main()
