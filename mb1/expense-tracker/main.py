@@ -153,7 +153,7 @@ def main(path=EXPENSES_PATH):
                 data = budget_menu(path, data)
             else:
                 print("Error: choose a number from 1 to 6.")
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, EOFError):
         print("\nClosed. Anything unfinished was not saved.")
 
 
