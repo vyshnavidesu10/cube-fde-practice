@@ -47,7 +47,7 @@ const QUESTIONS = [
   },
   {
     text: "What does === check in JavaScript?",
-    options: ["The value only, after converting types", "The value and the type, with no conversion", "Whether a value is assigned", "Whether two objects are the same reference"],
+    options: ["The value only, after converting types", "The value and the type, with no conversion", "Whether a value is assigned", "Whether both sides are numbers"],
     correct: 1
   }
 ];
