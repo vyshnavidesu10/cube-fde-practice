@@ -48,10 +48,10 @@ It is done when every check in section 6 passes.
 | R8 | The player closes the game and opens it again | The high score is still there |
 | R9 | The player presses P during the game | The game pauses. Pressing P again continues from the same position |
 
-**Screen (assumed, because the sketch in the original message was cut off):** the score and high score sit above a bordered grid. "Paused" and "Game over" messages appear over the grid.
+**Screen (assumed, because the sketch in the original message was cut off):** the score and best score sit above a bordered grid. "Paused" and "Game over" messages appear over the grid.
 
 ```
-Score: 30                High score: 120
+Score: 30                Best: 120
 +--------------------------------------+
 |                                      |
 |          o o o O                     |
